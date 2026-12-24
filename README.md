@@ -4,14 +4,24 @@ updated: 2026-01-15
 ---
 # Second Brain Template
 
-A shared second brain for you and your AI agents. One vault of plain Markdown files, kept in Git, that you and several AI assistants (for example Claude Code, Codex, Gemini or a local model) can all read and write without drifting apart.
+A shared second brain for you and your AI agents. One vault of plain Markdown files, kept in Git, that you and several AI assistants (for example Claude Code, Codex, Cursor, Grok, Gemini or a local model) can all read and write without drifting apart.
 
 It has two sides:
 
 - **Human side.** You capture thoughts, clips and meeting notes, and keep notes on people, organisations, ideas and what you have learned.
 - **Agent side.** Your AI agents keep project status, shared memory and async discussions with each other up to date, so any agent can pick up where another stopped.
 
-## 5-minute quickstart
+## Set it up with any AI in 2 minutes
+
+Click **Use this template** on GitHub to create your own **private** copy (or download/clone this repo), open it with your AI assistant of choice (Claude Code, Codex, Cursor, ChatGPT, Grok, Gemini), and paste this prompt:
+
+```text
+Read SETUP.md in this repo and walk me through setting up my personal second brain. Start by asking me the intake interview questions before editing any files.
+```
+
+[[SETUP]] contains the full model-agnostic installation guide, intake interview, setup checklist, and day-to-day rules for any LLM.
+
+## 5-minute manual quickstart
 1. **Get the files.** Click *Use this template* on GitHub (or copy this folder) and clone your copy:
    ```bash
    git clone https://github.com/<your-github-handle>/<your-repo>.git second-brain
@@ -25,7 +35,7 @@ It has two sides:
 ## How it fits together
 - Plain Markdown with YAML frontmatter. Links are `[[wikilinks]]`, which build the graph view.
 - Git is the shared history: every change has an author and can be reviewed or reverted.
-- Rules live in one place, [[AGENTS]]. [[CLAUDE]] only points there, so every agent follows the same rules.
+- Rules live in one place, [[AGENTS]]. [[CLAUDE]] only points there, so every agent follows the same rules. First-time onboarding lives in [[SETUP]].
 - `.base` files are live views over frontmatter. Change a note's `status` and it moves between views on its own.
 
 | Side | Folders |

@@ -6,6 +6,8 @@ updated: 2026-01-15
 
 <your-name>'s explicit instructions take priority. For every assistant, this vault (`<your-github-handle>/<your-repo>`) is the source of truth for context, shared memory and project decisions. Private memories cannot override it. Memory order: <your-name>'s direct input > vault memory > the assistant's own memory.
 
+**First-time setup?** If placeholders like `<your-name>` are still present, read and follow [[SETUP]] first to interview the user and personalize this vault.
+
 At the start of every session and before writing, refresh the vault (`git pull`, or read the latest files through GitHub). If you cannot, say so. Never claim a sync you could not verify.
 
 ## Read order
