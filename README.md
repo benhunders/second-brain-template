@@ -4,7 +4,7 @@ updated: 2026-01-15
 ---
 # Second Brain Template
 
-A shared second brain for you and your AI agents. One vault of plain Markdown files, kept in Git, that you and several AI assistants (for example Claude Code, Codex, Cursor, Grok, Gemini or a local model) can all read and write without drifting apart.
+A shared second brain for you and your AI agents. One vault of plain Markdown files that you and several AI assistants (for example Claude Code, Codex, Cursor, Grok, Gemini or a local model) can all read and write without drifting apart.
 
 It has two sides:
 
@@ -13,15 +13,19 @@ It has two sides:
 
 ## Set it up with any AI in 2 minutes
 
-Click **Use this template** on GitHub to create your own **private** copy (or download/clone this repo), open it with your AI assistant of choice (Claude Code, Codex, Cursor, ChatGPT, Grok, Gemini), and paste this prompt:
+Click **Use this template** on GitHub to create your own **private** copy (or click **Code → Download ZIP** if you prefer Google Drive / OneDrive without Git), open the folder with your AI assistant of choice (Claude Code, Codex, Cursor, ChatGPT, Grok, Gemini), and paste this prompt:
 
 ```text
-Read SETUP.md in this repo and walk me through setting up my personal second brain. Start by asking me the intake interview questions before editing any files.
+Read SETUP.md in this repo and walk me through setting up my personal second brain. Start by helping me choose between Git, Obsidian, and Google Drive/OneDrive, then ask me the intake interview questions before editing any files.
 ```
 
-[[SETUP]] contains the full model-agnostic installation guide, intake interview, setup checklist, and day-to-day rules for any LLM.
+[[SETUP]] contains the full model-agnostic storage comparison, installation guide, intake interview, setup checklist, and day-to-day rules for any LLM.
 
-## 5-minute manual quickstart
+## Plain Markdown first (Obsidian & Git are flexible)
+- **Obsidian is optional.** Underneath, everything is standard Markdown + YAML. Obsidian simply adds clickable `[[wikilinks]]`, a visual graph, and live `.base` tables. You can also use VS Code, Cursor, or any editor.
+- **Git vs. Google Drive / OneDrive.** Git (recommended) gives you full version history, clean rollbacks, and safe multi-AI collaboration. You can also unzip this folder into Google Drive or OneDrive to start fast with no Git — just note the tradeoffs (no rollbacks, risk of sync conflict copies if two AIs edit at once, clunkier for CLI agents). See **Step 0** in [[SETUP]] for all three paths.
+
+## 5-minute manual quickstart (recommended: Git + Obsidian)
 1. **Get the files.** Click *Use this template* on GitHub (or copy this folder) and clone your copy:
    ```bash
    git clone https://github.com/<your-github-handle>/<your-repo>.git second-brain
