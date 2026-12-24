@@ -1,0 +1,58 @@
+filters:
+  and:
+    - 'file.inFolder("inbox/captures")'
+    - 'file.ext == "md"'
+    - 'file.basename != "README"'
+
+properties:
+  file.name:
+    displayName: "Capture"
+  note.status:
+    displayName: "Status"
+  note.source:
+    displayName: "Source"
+  note.author:
+    displayName: "Author"
+  note.created:
+    displayName: "Created"
+  note.updated:
+    displayName: "Updated"
+  note.tags:
+    displayName: "Tags"
+
+views:
+  - type: table
+    name: "Raw Captures"
+    filters:
+      and:
+        - 'status == "raw"'
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - source
+      - author
+      - created
+      - tags
+
+  - type: table
+    name: "All Captures"
+    groupBy:
+      property: status
+      direction: ASC
+    sort:
+      - property: updated
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - status
+      - source
+      - author
+      - created
+      - updated
+      - tags

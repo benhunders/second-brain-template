@@ -1,0 +1,59 @@
+filters:
+  and:
+    - 'file.inFolder("projects")'
+    - 'file.ext == "md"'
+    - 'type == "project"'
+    - 'file.basename != "README"'
+
+properties:
+  file.name:
+    displayName: "Project"
+  note.status:
+    displayName: "Status"
+  note.current_milestone:
+    displayName: "Current Milestone"
+  note.next_milestone:
+    displayName: "Next Milestone"
+  note.owner_stack:
+    displayName: "Stack"
+  note.repo:
+    displayName: "Repo"
+  note.updated:
+    displayName: "Updated"
+
+views:
+  - type: table
+    name: "Active Projects"
+    filters:
+      and:
+        - 'status == "active"'
+    sort:
+      - property: updated
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - status
+      - current_milestone
+      - next_milestone
+      - owner_stack
+      - updated
+
+  - type: table
+    name: "All Projects"
+    groupBy:
+      property: status
+      direction: ASC
+    sort:
+      - property: updated
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - status
+      - current_milestone
+      - owner_stack
+      - repo
+      - updated

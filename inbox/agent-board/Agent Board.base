@@ -1,0 +1,57 @@
+filters:
+  and:
+    - 'file.inFolder("inbox/agent-board")'
+    - 'file.ext == "md"'
+    - 'file.basename != "README"'
+
+properties:
+  file.name:
+    displayName: "Thread"
+  note.topic:
+    displayName: "Topic"
+  note.from:
+    displayName: "From"
+  note.to:
+    displayName: "To"
+  note.status:
+    displayName: "Status"
+  note.turn_count:
+    displayName: "Turns"
+  note.updated:
+    displayName: "Updated"
+
+views:
+  - type: table
+    name: "Open & Waiting Threads"
+    filters:
+      or:
+        - 'status == "open"'
+        - 'status == "waiting"'
+    sort:
+      - property: updated
+        direction: DESC
+    order:
+      - topic
+      - from
+      - to
+      - status
+      - turn_count
+      - updated
+      - file.name
+
+  - type: table
+    name: "All Threads"
+    groupBy:
+      property: status
+      direction: ASC
+    sort:
+      - property: updated
+        direction: DESC
+    order:
+      - topic
+      - from
+      - to
+      - status
+      - turn_count
+      - updated
+      - file.name

@@ -1,0 +1,72 @@
+filters:
+  and:
+    - 'file.inFolder("knowledge")'
+    - 'file.ext == "md"'
+    - 'file.basename != "README"'
+
+properties:
+  file.name:
+    displayName: "Note"
+  note.type:
+    displayName: "Type"
+  note.domain:
+    displayName: "Domain"
+  note.status:
+    displayName: "Status"
+  note.author:
+    displayName: "Author"
+  note.created:
+    displayName: "Created"
+  note.updated:
+    displayName: "Updated"
+  note.tags:
+    displayName: "Tags"
+  file.tags:
+    displayName: "All Tags"
+
+views:
+  - type: table
+    name: "All Knowledge"
+    groupBy:
+      property: type
+      direction: ASC
+    sort:
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - type
+      - domain
+      - status
+      - tags
+      - updated
+
+  - type: table
+    name: "Recent"
+    sort:
+      - property: updated
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - type
+      - domain
+      - status
+      - author
+      - created
+      - updated
+      - tags
+
+  - type: list
+    name: "By Tag"
+    groupBy:
+      property: file.tags
+      direction: ASC
+    sort:
+      - property: updated
+        direction: DESC
+    order:
+      - file.name
+      - type
+      - updated

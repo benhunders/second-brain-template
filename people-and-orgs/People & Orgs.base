@@ -1,0 +1,80 @@
+filters:
+  and:
+    - 'file.inFolder("people-and-orgs")'
+    - 'file.ext == "md"'
+    - 'file.basename != "README"'
+
+properties:
+  file.name:
+    displayName: "Name"
+  note.type:
+    displayName: "Type"
+  note.role:
+    displayName: "Role"
+  note.org:
+    displayName: "Organisation"
+  note.industry:
+    displayName: "Industry"
+  note.relationship:
+    displayName: "Relationship"
+  note.status:
+    displayName: "Status"
+  note.website:
+    displayName: "Website"
+  note.updated:
+    displayName: "Updated"
+  note.tags:
+    displayName: "Tags"
+
+views:
+  - type: table
+    name: "People"
+    filters:
+      and:
+        - 'type == "person"'
+    sort:
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - role
+      - org
+      - relationship
+      - status
+      - updated
+
+  - type: table
+    name: "Organizations"
+    filters:
+      and:
+        - 'type == "org"'
+    sort:
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - industry
+      - relationship
+      - status
+      - website
+      - updated
+
+  - type: table
+    name: "All People & Orgs"
+    groupBy:
+      property: type
+      direction: ASC
+    sort:
+      - property: updated
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - type
+      - role
+      - org
+      - relationship
+      - status
+      - updated
+      - tags

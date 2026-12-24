@@ -1,0 +1,51 @@
+filters:
+  and:
+    - file.inFolder("ideas")
+    - file.hasTag("idea")
+    - 'file.ext == "md"'
+properties:
+  note.status:
+    displayName: Status
+  note.area:
+    displayName: Area
+  note.priority:
+    displayName: Priority
+  note.source:
+    displayName: Source
+  note.created:
+    displayName: Created
+  note.updated:
+    displayName: Updated
+  note.next_step:
+    displayName: Next step
+views:
+  - type: table
+    name: Active Ideas
+    filters:
+      and:
+        - 'status != "parked"'
+    order:
+      - file.name
+      - status
+      - area
+      - priority
+      - next_step
+      - updated
+    sort:
+      - property: priority
+        direction: ASC
+      - property: updated
+        direction: DESC
+  - type: table
+    name: All Ideas
+    order:
+      - file.name
+      - status
+      - area
+      - priority
+      - source
+      - created
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
